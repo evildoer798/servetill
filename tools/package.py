@@ -23,6 +23,15 @@ with notices.open("w", encoding="utf-8", newline="\n") as f:
         root = Path(crate["manifest_path"]).parent
         files = sorted(p for p in root.iterdir() if p.is_file() and
                        p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE")))
+        # These crates link to the workspace LICENSE.md outside the crates.io archive.
+        # All four locked revisions use the same notice. Choose MIT for dispatch2.
+        if not files and (crate["name"], crate["version"]) in {
+            ("block2", "0.6.2"), ("dispatch2", "0.3.1"),
+            ("objc2", "0.6.5"), ("objc2-encode", "4.1.0"),
+        } and crate["repository"] == "https://github.com/madsmtm/objc2":
+            revision = json.loads((root / ".cargo_vcs_info.json").read_text())["git"]["sha1"]
+            print(f"https://github.com/madsmtm/objc2/blob/{revision}/LICENSE.md", file=f)
+            files = [Path("tools/licenses/objc2.md"), Path("tools/licenses/objc2-MIT.txt")]
         if not files:
             raise RuntimeError(f"Missing license for {crate['name']}")
         print(f"\n{'=' * 72}\n{crate['name']} {crate['version']}  {crate['license']}", file=f)
