@@ -15,3 +15,16 @@ Both CLIs were exercised on Windows x64 with Node 24.14.1 using the same loopbac
 To reproduce, build the release binary and run `node tests/e2e.mjs` at the repository root. To run only the shared cases against upstream, set `REFERENCE_CLI` to the absolute path of an independently installed `start-server-and-test/src/bin/start.js` before running the same command. The fixtures use a six-second readiness limit and an 80 ms retry delay for both tools.
 
 The Rust suite also checks timeouts, early failure, port conflicts, HTTP plus TCP checks, interruption and cleanup. The two implementations differ in polling defaults, failure codes, TLS and proxy options, redirect handling and process termination. These checks demonstrate specific behavior and do not measure performance or establish full compatibility.
+
+## Small local timing experiment
+
+With the same REFERENCE_CLI set, run `node tests/compare.mjs` on Node 24. The harness warms each tool once, alternates the order over ten pairs and times from launching the runner through process close. Both tools use the same Node HTTP server, a HEAD check, a Node verification command and an 80 ms retry interval. Port rebinding is verified outside each timed interval.
+
+One Windows x64 run with the initial Rust build (83b6d64, Rust 1.95.0) yielded these times in milliseconds.
+
+| Tool | 10 samples in run order | Median |
+| --- | --- | --- |
+| start-server-and-test 3.0.13 | 721, 717, 709, 687, 595, 669, 727, 726, 733, 737 | 719 |
+| servetill | 631, 636, 655, 638, 626, 637, 622, 620, 628, 637 | 633.5 |
+
+This measures the whole short-lived workflow on one machine. Network scheduling and the two Node processes contribute to the total. Long-running test suites and other platforms may see different results.

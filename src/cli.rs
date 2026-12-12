@@ -145,10 +145,10 @@ pub fn parse(args: Vec<String>) -> Result<Plan, String> {
     let package = scripts(use_scripts)?;
     let test = command(pos.pop().unwrap(), &package)?;
     let mut services = Vec::new();
-    for pair in pos.chunks_exact(2) {
+    for &[start, target] in pos.as_chunks::<2>().0 {
         services.push(Service {
-            command: command(pair[0], &package)?,
-            targets: Target::list(pair[1])?,
+            command: command(start, &package)?,
+            targets: Target::list(target)?,
         });
     }
     Ok(Plan {
