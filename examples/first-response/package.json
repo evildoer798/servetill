@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "node demo.mjs serve",
+    "test:e2e": "node demo.mjs test"
+  }
+}

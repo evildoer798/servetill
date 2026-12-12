@@ -28,6 +28,8 @@ Or build with stable Rust, a native C toolchain and CMake from a checkout using 
 
 ## Try it
 
+Reproduce the [503 → 503 → 200 demo](examples/first-response) with Node and npm. Watch the test wait through two failed checks, then verify that you can bind the same port again.
+
 This smoke test needs Python 3 and curl. Use `python3` if that is your local command.
 Only the commands you choose need their own runtimes. The runner has no Node.js dependency.
 

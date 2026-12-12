@@ -6,6 +6,8 @@
 
 ## 试一下
 
+用 Node.js 和 npm 即可复现[从 503 到 200 的演示](examples/first-response)。查看两次就绪检查失败后测试何时开始，再验证原端口能否重新使用。
+
 从发布页下载适合自己系统的压缩包，解压后把程序放到 PATH。Windows x64 选 `windows-msvc.zip`，Linux 按架构选带 `linux-gnu` 的包，苹果芯片选 `aarch64-apple-darwin`，Intel Mac 选 `x86_64-apple-darwin`。压缩包未签名，可用 SHA256SUMS 校验。
 
 在装有 Python 3 和 curl 的机器上试跑。部分系统需要把 python 换成 python3。Windows PowerShell 在当前目录运行时用 `.\servetill.exe`。
