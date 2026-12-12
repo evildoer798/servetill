@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node fixture.mjs serve",
+    "test": "node fixture.mjs verify"
+  }
+}
